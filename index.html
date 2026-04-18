@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    text-align: center;
+    color: white;
+    overflow-x: hidden;
+}
+
+/* START SCREEN */
+.start-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+    flex-direction: column;
+}
+
+.start-btn {
+    padding: 15px 30px;
+    font-size: 20px;
+    background: #ff4b5c;
+    border-radius: 30px;
+    cursor: pointer;
+}
+
+/* Hide main initially */
+.main {
+    display: none;
+}
+
+h1 { margin-top: 30px; }
+
+/* Slider */
+.slider {
+    width: 90%;
+    max-width: 320px;
+    margin: 20px auto;
+    overflow: hidden;
+    border-radius: 20px;
+}
+
+.slides {
+    display: flex;
+    width: 400%;
+    animation: slideShow 12s infinite;
+}
+
+.slides img { width: 100%; }
+
+@keyframes slideShow {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-100%); }
+    50% { transform: translateX(-200%); }
+    75% { transform: translateX(-300%); }
+    100% { transform: translateX(0); }
+}
+
+/* Note */
+.note {
+    margin: 30px auto;
+    width: 90%;
+    max-width: 500px;
+    font-size: 16px;
+    white-space: pre-line;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    bottom: 0;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(0); }
+    to { transform: translateY(-100vh); }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- START SCREEN -->
+<div class="start-screen" onclick="startSite()">
+    <div class="start-btn">Tap to Open Surprise 🎁</div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div class="main" id="mainContent">
+
+<h1>Happy Birthday Nayasha 💖🎂</h1>
+
+<div class="slider">
+    <div class="slides">
+        <img src="https://i.postimg.cc/prHj3Wy7/Screenshot-2026-04-18-135848.png">
+        <img src="https://i.postimg.cc/tRNnYHsx/Screenshot-2026-04-18-135929.png">
+        <img src="https://i.postimg.cc/FsfvwyXN/Screenshot-2026-04-18-140015.png">
+        <img src="https://i.postimg.cc/cJcGfTwv/Screenshot-2026-04-18-140053.png">
+    </div>
+</div>
+
+<div class="note">
+Happy Birthday Nayasha 💖🎂
+
+Kabhi kabhi kuch log life me aate hain aur bina kuch kahe hi sab kuch special bana dete hain… tum unhi me se ek ho...
+
+(baaki tumhara full note yahan same paste rahega)
+</div>
+
+</div>
+
+<!-- FOV SONG -->
+<audio id="song" loop>
+    <source src="https://files.catbox.moe/y8wjg7.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* START FUNCTION */
+function startSite() {
+    document.querySelector(".start-screen").style.display = "none";
+    document.getElementById("mainContent").style.display = "block";
+
+    document.getElementById("song").play();
+}
+
+/* HEARTS */
+setInterval(() => {
+    let h = document.createElement("div");
+    h.innerHTML = "❤️";
+    h.className = "heart";
+    h.style.left = Math.random() * 100 + "vw";
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 5000);
+}, 400);
+
+</script>
+
+</body>
+</html>
